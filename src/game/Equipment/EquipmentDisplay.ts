@@ -63,6 +63,15 @@ class EquipmentDisplay extends State {
       null,
       String(record.quantity),
     );
+    const priceDiv = createElement(
+      "div",
+      null,
+      null,
+      ["list-obj"],
+      {},
+      null,
+      `$${record.item.price}`,
+    );
     const dropButton = createElement(
       "button",
       null,
@@ -76,7 +85,7 @@ class EquipmentDisplay extends State {
       this.game.player.dropItem(record);
       this.refresh();
     });
-    div.append(record.item.sprite.img, nameDiv, quantityDiv, dropButton);
+    div.append(record.item.sprite.img, nameDiv, quantityDiv, priceDiv, dropButton);
     return div;
   }
 

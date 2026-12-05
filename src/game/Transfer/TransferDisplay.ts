@@ -33,7 +33,6 @@ class TransferDisplay extends State {
     if (!transfer) return;
 
     const lists = [
-      // [list div, isPlayerList]
       [this.playerListDiv, true],
       [this.transferListDiv, false],
     ] as const;
@@ -42,9 +41,7 @@ class TransferDisplay extends State {
       const transferEquipment = isPlayerList
         ? transfer.transferEquipment
         : transfer.playerEquipment;
-      // clear
       listDiv.replaceChildren();
-      // add divs
       const cashDiv = createElement(
         "div",
         null,
@@ -64,7 +61,6 @@ class TransferDisplay extends State {
           null,
           "Get",
         );
-        // take all of the other side's cash into this list
         buttonGetCash.addEventListener("click", () => {
           givenEquipment.cash += transferEquipment.cash;
           transferEquipment.cash = 0;
@@ -114,9 +110,6 @@ class TransferDisplay extends State {
       null,
       String(record.quantity),
     );
-    let label: string;
-    if (transfer.trading) label = isPlayerList ? "Sell" : "Buy";
-    else label = isPlayerList ? "Right" : "Left";
     const transferButton = createElement(
       "button",
       null,
@@ -124,14 +117,36 @@ class TransferDisplay extends State {
       ["button", "eq-button"],
       {},
       null,
-      label,
+      this.transferButtonLabel(transfer.trading, isPlayerList),
     );
     transferButton.addEventListener("click", () => {
       transfer.transferItem(record, givenEquipment, transferEquipment);
       this.refresh();
     });
-    div.append(record.item.sprite.img, nameDiv, quantityDiv, transferButton);
+    div.append(record.item.sprite.img, nameDiv, quantityDiv);
+    if (transfer.trading) {
+      const priceDiv = createElement(
+        "div",
+        null,
+        null,
+        ["list-obj"],
+        {},
+        null,
+        `$${record.item.price}`,
+      );
+      div.append(priceDiv);
+    }
+    div.append(transferButton);
     return div;
+  }
+
+  private transferButtonLabel(trading: boolean, isPlayerList: boolean): string {
+    if (trading) {
+      if (isPlayerList) return "Sell";
+      return "Buy";
+    }
+    if (isPlayerList) return "Put";
+    return "Take";
   }
 
   setTransferWith(playerEq: Equipment, transferEq: Equipment, trading: boolean): void {

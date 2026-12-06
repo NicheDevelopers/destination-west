@@ -98,6 +98,7 @@ class TransferDisplay extends State {
 
   override endHook(): void {
     this.div.style.display = "none";
+    this.game.currentTown.removeEmptyBags(this.game.player);
   }
 }
 

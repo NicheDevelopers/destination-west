@@ -14,7 +14,7 @@ import type Player from "@/game/Entity/Player";
 import type Interactible from "@/game/Entity/Interactible";
 import type Container from "@/game/Entity/Container";
 import type Portal from "@/game/Entity/Portal";
-import DroppedItem from "@/game/Item/DroppedItem";
+import DroppedBag from "@/game/Entity/DroppedBag";
 import type Item from "@/game/Item/Item";
 import type { EntityOptions } from "@/engine/Entity";
 
@@ -36,7 +36,7 @@ class Location {
   private lastPlayerPos: Point | null = null;
   //temporary
   containers: Container[] = [];
-  droppedItems: DroppedItem[] = [];
+  droppedBags: DroppedBag[] = [];
   npcs: Interactible[] = [];
   decorations: Entity[] = [];
   buildings: Building[] = [];
@@ -330,11 +330,21 @@ class Location {
   }
 
   dropItem(item: Item, pos: Point): void {
-    this.droppedItems.push(new DroppedItem(this.game, item, pos));
+    let bag = this.droppedBags.find((bag) => distance(bag.getCenterPoint(), pos) < TILE_SIZE);
+    if (!bag) {
+      bag = new DroppedBag(this.game, pos);
+      this.droppedBags.push(bag);
+    }
+    bag.equipment.put(item);
+  }
+
+  removeEmptyBags(player: Player): void {
+    this.droppedBags = this.droppedBags.filter((bag) => !bag.isEmpty());
+    this.updateFocus(player);
   }
 
   getInteractibles(): LocationInteractible[] {
-    return [...this.droppedItems, ...this.npcs, ...this.containers, ...this.portals];
+    return [...this.droppedBags, ...this.npcs, ...this.containers, ...this.portals];
   }
 
   /*
@@ -402,7 +412,7 @@ class Location {
      2. Entities where depth matters, sorted in drawing order. */
   entitiesByDepth(location: Location, player: Player): [Drawable[], Drawable[]] {
     let drawables: Drawable[] = [
-      location.droppedItems,
+      location.droppedBags,
       location.containers,
       location.npcs,
       location.decorations,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import "./utilities";
+import { formatDollars } from "./utilities";
 
 describe("Array.prototype extensions", () => {
   describe("first / last / lastIndex", () => {
@@ -102,5 +102,17 @@ describe("Array.prototype extensions", () => {
       expect([1, 2].equals([1, 2, 3])).toBe(false);
       expect([{}].equals([{}])).toBe(false);
     });
+  });
+});
+
+describe("formatDollars", () => {
+  it("always shows cents", () => {
+    expect(formatDollars(3)).toBe("$3.00");
+    expect(formatDollars(0.5)).toBe("$0.50");
+    expect(formatDollars(0)).toBe("$0.00");
+  });
+
+  it("hides floating point noise", () => {
+    expect(formatDollars(0.1 + 0.2)).toBe("$0.30");
   });
 });

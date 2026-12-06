@@ -87,7 +87,7 @@ class Equipment {
 
   drop(record: EquipmentRecord): Item {
     this.reduceQuantity(record);
-    return record.item;
+    return record.item.deepCopy();
   }
 
   transfer(record: EquipmentRecord, trading = false): Item {

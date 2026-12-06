@@ -96,6 +96,10 @@ export function numberPad(value: number, numLength: number = -1, decLength: numb
   return str;
 }
 
+export function formatDollars(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
 Object.defineProperty(Array.prototype, "none", {
   value: function <T>(fn: (element: T) => boolean): boolean {
     return !this.some(fn);

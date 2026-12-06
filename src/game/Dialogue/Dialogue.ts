@@ -162,7 +162,7 @@ export class Dialogue {
   startTrade(): void {
     const display = this.getDisplay();
     this.end();
-    display.game.startTransfer(this.player.equipment, this.npc.equipment, true);
+    display.game.startTransfer(this.player.equipment, this.npc.equipment, true, this.npc.name);
   }
 
   startCombat(): void {

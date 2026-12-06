@@ -24,7 +24,7 @@ class Container extends Interactible {
   }
   override interact(who: Player) {
     console.log("Interacted with a container!");
-    this.game.transferDisplay.setTransferWith(who.equipment, this.equipment, false);
+    this.game.transferDisplay.setTransferWith(who.equipment, this.equipment, false, "Loot");
     stateManager.toggleState(this.game.transferDisplay);
   }
 }
